@@ -12,6 +12,7 @@ var wfStatePassword = builder.AddParameter("wf-state-password", "state-store-123
 
 var wfState = builder
     .AddValkey("wf-state", 16379, wfStatePassword)
+    .WithImageTag("9.1.4") // Pinned to an exact tag and bumped by hand: Dependabot can't see tags in C# code.
     .WithContainerName("galactic-anomaly-classifier-state")
     .WithDataVolume("galactic-anomaly-classifier-state-data");
 

@@ -12,10 +12,10 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Dapr.AspNetCore" Version="1.19.0" />
-    <PackageReference Include="Dapr.Client" Version="1.19.0" />
-    <PackageReference Include="Dapr.Workflow" Version="1.19.0" />
-    <PackageReference Include="Dapr.AI" Version="1.19.0" />
+    <PackageReference Include="Dapr.AspNetCore" />
+    <PackageReference Include="Dapr.Client" />
+    <PackageReference Include="Dapr.Workflow" />
+    <PackageReference Include="Dapr.AI" />
   </ItemGroup>
 
 </Project>
