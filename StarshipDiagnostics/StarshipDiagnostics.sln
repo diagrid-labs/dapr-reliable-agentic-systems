@@ -11,6 +11,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "StarshipDiagnostics.Service
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "StarshipDiagnostics.Web", "StarshipDiagnostics.Web\StarshipDiagnostics.Web.csproj", "{AF47B6CF-EF02-44E9-9B1A-FB537391A4D2}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "StarshipDiagnostics.Tests", "StarshipDiagnostics.Tests\StarshipDiagnostics.Tests.csproj", "{EB61ADE7-E0A4-4607-B49C-1FEAA0313B5C}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -69,6 +71,18 @@ Global
 		{AF47B6CF-EF02-44E9-9B1A-FB537391A4D2}.Release|x64.Build.0 = Release|Any CPU
 		{AF47B6CF-EF02-44E9-9B1A-FB537391A4D2}.Release|x86.ActiveCfg = Release|Any CPU
 		{AF47B6CF-EF02-44E9-9B1A-FB537391A4D2}.Release|x86.Build.0 = Release|Any CPU
+		{EB61ADE7-E0A4-4607-B49C-1FEAA0313B5C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EB61ADE7-E0A4-4607-B49C-1FEAA0313B5C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EB61ADE7-E0A4-4607-B49C-1FEAA0313B5C}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{EB61ADE7-E0A4-4607-B49C-1FEAA0313B5C}.Debug|x64.Build.0 = Debug|Any CPU
+		{EB61ADE7-E0A4-4607-B49C-1FEAA0313B5C}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{EB61ADE7-E0A4-4607-B49C-1FEAA0313B5C}.Debug|x86.Build.0 = Debug|Any CPU
+		{EB61ADE7-E0A4-4607-B49C-1FEAA0313B5C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EB61ADE7-E0A4-4607-B49C-1FEAA0313B5C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EB61ADE7-E0A4-4607-B49C-1FEAA0313B5C}.Release|x64.ActiveCfg = Release|Any CPU
+		{EB61ADE7-E0A4-4607-B49C-1FEAA0313B5C}.Release|x64.Build.0 = Release|Any CPU
+		{EB61ADE7-E0A4-4607-B49C-1FEAA0313B5C}.Release|x86.ActiveCfg = Release|Any CPU
+		{EB61ADE7-E0A4-4607-B49C-1FEAA0313B5C}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
