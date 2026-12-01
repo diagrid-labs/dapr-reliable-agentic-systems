@@ -4,7 +4,14 @@ updates:
   # Aspire.AppHost.Sdk is in the Sdk attribute of the six AppHost projects; keep it on the same version as
   # the Aspire.* packages. The Valkey image tags in the AppHost.cs files are bumped by hand.
   - package-ecosystem: nuget
-    directory: "/"
+    directories:
+      - "/"
+      - "/AlienTranslator/AlienTranslator.AppHost"
+      - "/AnomalyAnalysis/AnomalyAnalysis.AppHost"
+      - "/GalacticAnomalyClassifier/GalacticAnomalyClassifier.AppHost"
+      - "/SpaceColonyPlanner/SpaceColonyPlanner.AppHost"
+      - "/SpaceDebrisAgent/SpaceDebrisAgent.AppHost"
+      - "/StarshipDiagnostics/StarshipDiagnostics.AppHost"
     schedule:
       interval: weekly
     groups:
