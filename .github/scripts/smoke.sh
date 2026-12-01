@@ -13,7 +13,7 @@ demo="$2"
 install_url="https://raw.githubusercontent.com/diagridio/dev-dashboard/main/scripts/install.sh"
 if ! curl -sSL "$install_url" | sh; then
   latest="$(git ls-remote --tags --refs https://github.com/diagridio/dev-dashboard.git 'v*' \
-    | sed 's|.*refs/tags/||' | sort -V | tail -n1)"
+    | sed 's|.*refs/tags/||' | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -n1)"
   echo "Installing the Dev Dashboard $latest without the GitHub API"
   curl -sSL "$install_url" | VERSION="$latest" sh
 fi

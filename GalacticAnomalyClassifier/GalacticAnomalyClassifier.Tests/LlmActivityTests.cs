@@ -144,4 +144,22 @@ public class LlmActivityTests
         await Assert.ThrowsAnyAsync<JsonException>(() =>
             new AnalyzeStellarPhenomenonActivity(client).RunAsync(ActivityContext(), Anomaly));
     }
+
+    [Fact]
+    public async Task AlienArtifact_WithAnEchoedPrompt_ThrowsJsonException()
+    {
+        var client = FakeConversation.Answering(FakeConversation.EchoedPrompt);
+
+        await Assert.ThrowsAnyAsync<JsonException>(() =>
+            new AnalyzeAlienArtifactActivity(client).RunAsync(ActivityContext(), Anomaly));
+    }
+
+    [Fact]
+    public async Task DimensionalTear_WithAMissingField_ThrowsKeyNotFoundException()
+    {
+        var client = FakeConversation.Answering("""{"analysis":"a"}""");
+
+        await Assert.ThrowsAsync<KeyNotFoundException>(() =>
+            new AnalyzeDimensionalTearActivity(client).RunAsync(ActivityContext(), Anomaly));
+    }
 }

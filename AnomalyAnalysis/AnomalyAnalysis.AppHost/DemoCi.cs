@@ -17,6 +17,7 @@ internal static class DemoCi
             return;
         }
 
+        var swapped = false;
         foreach (var sidecar in builder.Resources.OfType<IDaprSidecarResource>().ToList())
         {
             // The toolkit uses the last options annotation, so adding one replaces the options from AppHost.cs.
@@ -26,11 +27,24 @@ internal static class DemoCi
             }
 
             var paths = options.ResourcesPaths
-                .Select(path => Path.GetFileName(Path.TrimEndingDirectorySeparator(path)) == "Resources"
-                    ? Path.Join(Path.GetDirectoryName(Path.TrimEndingDirectorySeparator(path)), "components-ci")
-                    : path)
+                .Select(path =>
+                {
+                    if (Path.GetFileName(Path.TrimEndingDirectorySeparator(path)) != "Resources")
+                    {
+                        return path;
+                    }
+
+                    swapped = true;
+                    return Path.Join(Path.GetDirectoryName(Path.TrimEndingDirectorySeparator(path)), "components-ci");
+                })
                 .ToImmutableHashSet();
             builder.CreateResourceBuilder(sidecar).WithOptions(options with { ResourcesPaths = paths });
+        }
+
+        if (!swapped)
+        {
+            throw new InvalidOperationException(
+                "DEMO_CI=true, but no Dapr sidecar has a resources path ending in 'Resources', so there is nothing to swap for components-ci/.");
         }
     }
 }
