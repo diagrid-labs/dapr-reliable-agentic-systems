@@ -30,26 +30,26 @@ demos:
     steps:
       - action: highlight
         path: AnomalyAnalysis/AnomalyAnalysis.AppHost/AppHost.cs
-        position: '13:16'
+        position: '13:17'
         highlightWholeLine: true
   - id: scene-apphost-wf-app
     title: 'Aspire AppHost: Workflow app with Dapr'
     steps:
       - action: highlight
         path: AnomalyAnalysis/AnomalyAnalysis.AppHost/AppHost.cs
-        position: '18:25'
+        position: '19:26'
         highlightWholeLine: true
   - id: scene-apphost-web
     title: 'Aspire AppHost: LCARS web front-end'
     steps:
       - action: highlight
         path: AnomalyAnalysis/AnomalyAnalysis.AppHost/AppHost.cs
-        position: '29:33'
+        position: '30:34'
         highlightWholeLine: true
   - id: scene-apphost-dashboard
     title: 'Aspire AppHost: Dapr Dev Dashboard'
     steps:
       - action: highlight
         path: AnomalyAnalysis/AnomalyAnalysis.AppHost/AppHost.cs
-        position: '35:38'
+        position: '36:39'
         highlightWholeLine: true

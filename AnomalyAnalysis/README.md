@@ -70,9 +70,9 @@ graph TD
 ### Prerequisites
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/en-us/download)
-- [Aspire CLI](https://aspire.dev/get-started/install-cli/) — install with `dotnet tool install -g Aspire.Cli`
+- [Aspire CLI](https://aspire.dev/get-started/install-cli/) 13.6.5, not the 17.x CLI. See [Aspire CLI 13.6.5](../README.md#aspire-cli-1365) for the install command.
 - [Docker](https://www.docker.com/products/docker-desktop/) or [Podman](https://podman.io/docs/installation)
-- [Dapr CLI](https://docs.dapr.io/getting-started/install-dapr-cli/) (version 1.19+)
+- [Dapr CLI](https://docs.dapr.io/getting-started/install-dapr-cli/) 1.19 with Dapr runtime 1.19.2. See [Dapr runtime 1.19.2](../README.md#dapr-runtime-1192) to replace an older runtime.
 - An [OpenAI API key](https://platform.openai.com/api-keys)
 
 ### Configure OpenAI

@@ -236,13 +236,52 @@ graph TD
 ## Prerequisites
 
 1. Install a container orchestration tool such as Docker Desktop or Podman.
-2. Install [.NET 10 SDK](https://dotnet.microsoft.com/download)
-3. Install [Dapr CLI](https://docs.dapr.io/getting-started/install-dapr-cli/)
-4. Initialize Dapr: `dapr init`
+2. Install [.NET 10 SDK](https://dotnet.microsoft.com/download) (the `global.json` pins 10.0.400 or a later 10.0 patch)
+3. Install the [Aspire CLI](https://aspire.dev/get-started/install-cli/) 13.6.5 (see [Aspire CLI 13.6.5](#aspire-cli-1365)). The demos use Aspire 13.x packages, so don't install the 17.x CLI.
+4. Install the [Dapr CLI](https://docs.dapr.io/getting-started/install-dapr-cli/) 1.19 and initialize Dapr runtime 1.19.2 (see [Dapr runtime 1.19.2](#dapr-runtime-1192))
 5. Get an [OpenAI API key](https://platform.openai.com/api-keys) and set it as the `OPENAI_API_KEY` environment variable
 6. Install the [Diagrid Dapr Dev Dashboard](https://github.com/diagridio/dev-dashboard) (see the install commands in the demo READMEs). `aspire run` starts it automatically at http://localhost:9090/workflows
 
+### Dapr runtime 1.19.2
+
+If you have an older Dapr runtime initialized (for example 1.16 from an earlier demo), remove it first:
+
+```shell
+dapr uninstall
+dapr init --runtime-version 1.19.2
+dapr --version
+```
+
+`dapr --version` must show `Runtime version: 1.19.2`.
+
+### Aspire CLI 13.6.5
+
+Install exactly this version (macOS and Linux):
+
+```shell
+curl -fsSL https://aka.ms/aspire/get/install.sh | bash -s -- --version 13.6.5
+```
+
+On Windows (PowerShell):
+
+```powershell
+iex "& { $(irm https://aka.ms/aspire/get/install.ps1) } -Version 13.6.5"
+```
+
+Check it with `aspire --version`, which must show `13.6.5`. If you already have a newer Aspire CLI, run the command above again to replace it.
+
 See the individual demo README files for specific instructions how to run the applications.
+
+### Tests
+
+Each demo has a `<Demo>.Tests` project with unit tests (no Dapr or LLM needed) and a `<Demo>.SmokeTests` project that starts the AppHost and needs Docker and Dapr. From the repo root:
+
+```shell
+dotnet test --project AnomalyAnalysis/AnomalyAnalysis.Tests
+dotnet test --project AnomalyAnalysis/AnomalyAnalysis.SmokeTests
+```
+
+The smoke tests set `DEMO_CI=true`, which CI also sets. The AppHost then loads the Dapr components from `components-ci/`, where the conversation component is `conversation.echo` (it answers with the prompt, so no API key is needed). Don't set `DEMO_CI` when you present: the demos need the real OpenAI component. Stop `aspire run` before you start a smoke test, because both use the same fixed ports.
 
 Every demo ships a Star Trek TNG (LCARS) styled web UI when started with `aspire run`. The Aspire dashboard always opens at https://localhost:15000, and each demo has its own UI port so a browser tab can stay open per demo:
 
