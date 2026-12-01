@@ -1,0 +1,67 @@
+# Calls the shared reusable workflows in diagrid-labs/.github (see ci/README.md there).
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: "23 6 * * 1" # Mondays 06:23 UTC
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    uses: diagrid-labs/.github/.github/workflows/dotnet-build-test.yml@v1
+    with:
+      # ConversationTests is a manual test app: it is only built.
+      build-targets: |
+        AlienTranslator/AlienTranslator.sln
+        AnomalyAnalysis/AnomalyAnalysis.sln
+        GalacticAnomalyClassifier/GalacticAnomalyClassifier.sln
+        SpaceColonyPlanner/SpaceColonyPlanner.sln
+        SpaceDebrisAgent/SpaceDebrisAgent.sln
+        StarshipDiagnostics/StarshipDiagnostics.sln
+        ConversationTests/ConversationTests.csproj
+      # The <Demo>.SmokeTests projects need Docker and Dapr, so they run in the smoke job instead.
+      test-projects: |
+        AlienTranslator/AlienTranslator.Tests/AlienTranslator.Tests.csproj
+        AnomalyAnalysis/AnomalyAnalysis.Tests/AnomalyAnalysis.Tests.csproj
+        GalacticAnomalyClassifier/GalacticAnomalyClassifier.Tests/GalacticAnomalyClassifier.Tests.csproj
+        SpaceColonyPlanner/SpaceColonyPlanner.Tests/SpaceColonyPlanner.Tests.csproj
+        SpaceDebrisAgent/SpaceDebrisAgent.Tests/SpaceDebrisAgent.Tests.csproj
+        StarshipDiagnostics/StarshipDiagnostics.Tests/StarshipDiagnostics.Tests.csproj
+
+  smoke:
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        demo:
+          - AlienTranslator
+          - AnomalyAnalysis
+          - GalacticAnomalyClassifier
+          - SpaceColonyPlanner
+          - SpaceDebrisAgent
+          - StarshipDiagnostics
+        # apphost-test: <Demo>.SmokeTests starts the AppHost with DistributedApplicationTestingBuilder and
+        # calls the README endpoints. aspire-run: `aspire run` with the pinned Aspire CLI until every
+        # resource is up. DEMO_CI=true (set by dapr-smoke.yml) loads components-ci/ with conversation.echo.
+        kind:
+          - apphost-test
+          - aspire-run
+    name: smoke (${{ matrix.demo }}, ${{ matrix.kind }})
+    uses: diagrid-labs/.github/.github/workflows/dapr-smoke.yml@v1
+    with:
+      smoke-command: .github/scripts/smoke.sh ${{ matrix.kind }} ${{ matrix.demo }}
+      dapr-runtime-version: "1.19.2"
+      aspire-cli-version: "13.6.5"
+
+  notify:
+    needs: [build, smoke]
+    if: failure() && github.event_name == 'schedule'
+    permissions:
+      issues: write
+    uses: diagrid-labs/.github/.github/workflows/notify-scheduled-failure.yml@v1
