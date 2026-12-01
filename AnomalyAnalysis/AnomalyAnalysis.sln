@@ -13,6 +13,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AnomalyAnalysis.Web", "Anom
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AnomalyAnalysis.Tests", "AnomalyAnalysis.Tests\AnomalyAnalysis.Tests.csproj", "{03B6C02C-6E81-4708-BC88-B2B8F6536996}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AnomalyAnalysis.SmokeTests", "AnomalyAnalysis.SmokeTests\AnomalyAnalysis.SmokeTests.csproj", "{3B641F06-D5D4-4F77-B046-4BC140C76AA9}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -83,6 +85,18 @@ Global
 		{03B6C02C-6E81-4708-BC88-B2B8F6536996}.Release|x64.Build.0 = Release|Any CPU
 		{03B6C02C-6E81-4708-BC88-B2B8F6536996}.Release|x86.ActiveCfg = Release|Any CPU
 		{03B6C02C-6E81-4708-BC88-B2B8F6536996}.Release|x86.Build.0 = Release|Any CPU
+		{3B641F06-D5D4-4F77-B046-4BC140C76AA9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3B641F06-D5D4-4F77-B046-4BC140C76AA9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3B641F06-D5D4-4F77-B046-4BC140C76AA9}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{3B641F06-D5D4-4F77-B046-4BC140C76AA9}.Debug|x64.Build.0 = Debug|Any CPU
+		{3B641F06-D5D4-4F77-B046-4BC140C76AA9}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{3B641F06-D5D4-4F77-B046-4BC140C76AA9}.Debug|x86.Build.0 = Debug|Any CPU
+		{3B641F06-D5D4-4F77-B046-4BC140C76AA9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3B641F06-D5D4-4F77-B046-4BC140C76AA9}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3B641F06-D5D4-4F77-B046-4BC140C76AA9}.Release|x64.ActiveCfg = Release|Any CPU
+		{3B641F06-D5D4-4F77-B046-4BC140C76AA9}.Release|x64.Build.0 = Release|Any CPU
+		{3B641F06-D5D4-4F77-B046-4BC140C76AA9}.Release|x86.ActiveCfg = Release|Any CPU
+		{3B641F06-D5D4-4F77-B046-4BC140C76AA9}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

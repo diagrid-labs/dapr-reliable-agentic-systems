@@ -38,4 +38,6 @@ builder.AddExecutable("dapr-dev-dashboard", "diagrid-dev-dashboard", ".",
     .WithHttpEndpoint(port: 9090, isProxied: false)
     .WithUrlForEndpoint("http", url => url.Url = "http://localhost:9090/workflows");
 
+builder.UseCiComponentsWhenDemoCi();
+
 builder.Build().Run();

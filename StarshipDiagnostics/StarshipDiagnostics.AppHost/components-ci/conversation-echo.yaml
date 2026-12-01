@@ -1,0 +1,9 @@
+# CI only (DEMO_CI=true). Same component name as Resources/conversation-openai.yaml, but
+# conversation.echo answers with the prompt, so CI needs no OpenAI key.
+apiVersion: dapr.io/v1alpha1
+kind: Component
+metadata:
+  name: conversation
+spec:
+  type: conversation.echo
+  version: v1
