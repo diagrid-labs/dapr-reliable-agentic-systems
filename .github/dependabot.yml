@@ -1,0 +1,37 @@
+version: 2
+updates:
+  # Central package management: every package version is in /Directory.Packages.props.
+  # Aspire.AppHost.Sdk is in the Sdk attribute of the six AppHost projects; keep it on the same version as
+  # the Aspire.* packages. The Valkey image tags in the AppHost.cs files are bumped by hand.
+  - package-ecosystem: nuget
+    directory: "/"
+    schedule:
+      interval: weekly
+    groups:
+      dapr:
+        patterns:
+          - "Dapr.*"
+      aspire:
+        patterns:
+          - "Aspire.*"
+          - "CommunityToolkit.Aspire.*"
+    ignore:
+      # Aspire stays on 13.x until the CommunityToolkit Dapr integration is stable on 17,
+      # and CI pins the Aspire CLI to 13.6.5.
+      - dependency-name: "Aspire.*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "Aspire.AppHost.Sdk"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "CommunityToolkit.Aspire.*"
+        update-types: ["version-update:semver-major"]
+      # The Microsoft.Extensions packages follow the target framework (net10.0). 11.x needs net11.0.
+      - dependency-name: "Microsoft.Extensions.*"
+        update-types: ["version-update:semver-major"]
+      # The AppHosts pin MessagePack to the 2.5.x line Aspire 13.x depends on. 3.x is a breaking major.
+      - dependency-name: "MessagePack"
+        update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
