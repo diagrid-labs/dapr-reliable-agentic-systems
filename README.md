@@ -298,7 +298,9 @@ The UIs show animated durability (a timeline of saved checkpoints that stays put
 
 ## Inspect the workflows with the Dapr Dev Dashboard
 
-The [Dapr Dev Dashboard](https://github.com/diagridio/dev-dashboard) is a local dev tool that shows the Dapr apps running on your machine. It already runs when you start a demo with `aspire run`: each AppHost starts the `diagrid-dev-dashboard` executable on port 9090. Open it from the Aspire dashboard's resource list (`dapr-dev-dashboard`) or at http://localhost:9090/workflows to see the workflow instances, their status and execution history. The executable must be installed on your machine first (see the prerequisites); if it is missing, only that resource fails to start and the demo keeps running.
+The [Dapr Dev Dashboard](https://github.com/diagridio/dev-dashboard) is a local dev tool that shows the Dapr apps running on your machine. It already runs when you start a demo with `aspire run`: each AppHost starts the `diagrid-dev-dashboard` executable on port 9090. Open it from the Aspire dashboard's resource list (`dapr-dev-dashboard`) or at http://localhost:9090/workflows to see the workflow instances, their status and execution history.
+
+The executable must be installed on your machine first; see the [install commands](AlienTranslator/README.md#inspect-runs-with-the-dapr-dev-dashboard). If it is missing, only that resource fails to start and the demo keeps running.
 
 If port 9090 is already used on your machine, free it before you run a demo, because every AppHost starts the dashboard on that port.
 

@@ -121,8 +121,6 @@ Open `AnomalyAnalysis.ApiService/AnomalyAnalysis.ApiService.http` in VS Code and
 
 Open the Dapr Dev Dashboard at `http://localhost:9090/workflows` and inspect the workflow executions.
 
-To inspect this demo, use the [Dapr Dev Dashboard](../README.md#inspect-the-workflows-with-the-dapr-dev-dashboard).
-
 ## Inspect runs with the Dapr Dev Dashboard
 
 The [Dapr Dev Dashboard](https://github.com/diagridio/dev-dashboard) is an optional local tool that finds the apps you start with `dapr run` or Aspire and shows their workflow instances (status and execution history), sidecars, components, subscriptions and logs.
