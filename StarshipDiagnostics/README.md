@@ -121,7 +121,7 @@ This launches the Aspire AppHost, which orchestrates:
 - A Valkey container for workflow state persistence (port 16379, password-protected)
 - The ApiService with a Dapr sidecar (app ID `starship-diagnostics-app`)
 - The `web` resource (LCARS web UI) on http://localhost:5506
-- The Diagrid Dapr Dev Dashboard (`dapr-dev-dashboard` resource) on http://localhost:9090/workflows
+- The Dapr Dev Dashboard (`dapr-dev-dashboard` resource) on http://localhost:9090/workflows
 
 The Aspire dashboard opens automatically in the browser at https://localhost:15000 (the same port for every demo), showing all resources and their status.
 
@@ -145,11 +145,13 @@ Open `StarshipDiagnostics.ApiService/StarshipDiagnostics.ApiService.http` in VS 
 
 ### Inspect the Workflow runs
 
-Open the Diagrid Dapr Dev Dashboard at `http://localhost:9090/workflows` and inspect the workflow executions.
+Open the Dapr Dev Dashboard at `http://localhost:9090/workflows` and inspect the workflow executions.
 
-## Inspect runs with the Diagrid Dapr Dev Dashboard
+To inspect this demo, use the [Dapr Dev Dashboard](../README.md#inspect-the-workflows-with-the-dapr-dev-dashboard).
 
-The [Diagrid Dapr Dev Dashboard](https://github.com/diagridio/dev-dashboard) is an optional local tool that finds the apps you start with `dapr run` or Aspire and shows their workflow instances (status and execution history), sidecars, components, subscriptions and logs.
+## Inspect runs with the Dapr Dev Dashboard
+
+The [Dapr Dev Dashboard](https://github.com/diagridio/dev-dashboard) is an optional local tool that finds the apps you start with `dapr run` or Aspire and shows their workflow instances (status and execution history), sidecars, components, subscriptions and logs.
 
 Install it once:
 
