@@ -240,7 +240,7 @@ graph TD
 3. Install the [Aspire CLI](https://aspire.dev/get-started/install-cli/) 13.6.5 (see [Aspire CLI 13.6.5](#aspire-cli-1365)). The demos use Aspire 13.x packages, so don't install the 17.x CLI.
 4. Install the [Dapr CLI](https://docs.dapr.io/getting-started/install-dapr-cli/) 1.19 and initialize Dapr runtime 1.19.2 (see [Dapr runtime 1.19.2](#dapr-runtime-1192))
 5. Get an [OpenAI API key](https://platform.openai.com/api-keys) and set it as the `OPENAI_API_KEY` environment variable
-6. Install the [Diagrid Dapr Dev Dashboard](https://github.com/diagridio/dev-dashboard) (see the install commands in the demo READMEs). `aspire run` starts it automatically at http://localhost:9090/workflows
+6. Install the [Dapr Dev Dashboard](https://github.com/diagridio/dev-dashboard) (see the install commands in the demo READMEs). `aspire run` starts it automatically at http://localhost:9090/workflows
 
 ### Dapr runtime 1.19.2
 
@@ -296,8 +296,26 @@ Every demo ships a Star Trek TNG (LCARS) styled web UI when started with `aspire
 
 The UIs show animated durability (a timeline of saved checkpoints that stays put while you stop the ApiService mid-run, so you can watch the run continue) and a per-demo animation driven by the real workflow state.
 
+## Inspect the workflows with the Dapr Dev Dashboard
+
+The [Dapr Dev Dashboard](https://github.com/diagridio/dev-dashboard) is a local dev tool that shows the Dapr apps running on your machine. It already runs when you start a demo with `aspire run`: each AppHost starts the `diagrid-dev-dashboard` executable on port 9090. Open it from the Aspire dashboard's resource list (`dapr-dev-dashboard`) or at http://localhost:9090/workflows to see the workflow instances, their status and execution history.
+
+The executable must be installed on your machine first; see the [install commands](AlienTranslator/README.md#inspect-runs-with-the-dapr-dev-dashboard). If it is missing, only that resource fails to start and the demo keeps running.
+
+If port 9090 is already used on your machine, free it before you run a demo, because every AppHost starts the dashboard on that port.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/diagridio/dev-dashboard/main/docs/images/workflow-overview-dark.png">
+  <img alt="Dapr Dev Dashboard: workflow overview" src="https://raw.githubusercontent.com/diagridio/dev-dashboard/main/docs/images/workflow-overview-light.png">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/diagridio/dev-dashboard/main/docs/images/workflow-detail-dark.png">
+  <img alt="Dapr Dev Dashboard: workflow detail" src="https://raw.githubusercontent.com/diagridio/dev-dashboard/main/docs/images/workflow-detail-light.png">
+</picture>
+
 ## Next Steps
 
 - Join the [Dapr Discord](https://bit.ly/dapr-discord) to connect with the community.
-- Explore the [Diagrid Dapr Dev Dashboard](https://github.com/diagridio/dev-dashboard) for workflow observability.
+- Explore the [Dapr Dev Dashboard](https://github.com/diagridio/dev-dashboard) for workflow observability.
 - Run your workflows and AI Agents reliably with [Diagrid](https://www.diagrid.io/catalyst).
